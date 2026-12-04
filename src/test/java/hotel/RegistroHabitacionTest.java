@@ -34,4 +34,12 @@ class RegistroHabitacionTest {
 
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", mensaje);
     }
+
+    @Test
+    @DisplayName("Mostrar error cuando la fecha de reserva no es mayor a la actual")
+    void shouldShowInvalidDateMessageWhenReservationDateIsNotInTheFuture() {
+        String mensaje = registro.registrar("101", "Carlos", LocalDate.now());
+
+        assertEquals("Debe ingresar una fecha valida", mensaje);
+    }
 }
