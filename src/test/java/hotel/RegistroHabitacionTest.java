@@ -18,4 +18,12 @@ class RegistroHabitacionTest {
 
         assertEquals("Debe ingresar los datos requeridos", mensaje);
     }
+
+    @Test
+    @DisplayName("Mostrar error cuando la habitación no es válida")
+    void shouldShowInvalidRoomMessageWhenRoomIsInvalid() {
+        String mensaje = registro.registrar("400", "Carlos", LocalDate.now().plusDays(1));
+
+        assertEquals("Ingrese una habitación valida", mensaje);
+    }
 }
