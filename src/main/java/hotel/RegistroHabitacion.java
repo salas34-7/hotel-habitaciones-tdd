@@ -19,6 +19,6 @@ public class RegistroHabitacion {
         if (!fechaReserva.isAfter(LocalDate.now())) {
             return "Debe ingresar una fecha valida";
         }
-        return null;
+        return "El registro ha sido exitoso";
     }
 }
