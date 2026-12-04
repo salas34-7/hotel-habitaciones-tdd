@@ -42,4 +42,12 @@ class RegistroHabitacionTest {
 
         assertEquals("Debe ingresar una fecha valida", mensaje);
     }
+
+    @Test
+    @DisplayName("Mostrar mensaje de éxito cuando todos los datos son válidos")
+    void shouldShowSuccessMessageWhenAllDataIsValid() {
+        String mensaje = registro.registrar("101", "Carlos", LocalDate.now().plusDays(1));
+
+        assertEquals("El registro ha sido exitoso", mensaje);
+    }
 }
