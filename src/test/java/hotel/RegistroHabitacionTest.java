@@ -1,0 +1,21 @@
+package hotel;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class RegistroHabitacionTest {
+
+    private final RegistroHabitacion registro = new RegistroHabitacion();
+
+    @Test
+    @DisplayName("Mostrar error cuando hay un campo en blanco")
+    void shouldShowRequiredDataMessageWhenFieldIsBlank() {
+        String mensaje = registro.registrar("", "Carlos", LocalDate.now().plusDays(1));
+
+        assertEquals("Debe ingresar los datos requeridos", mensaje);
+    }
+}
